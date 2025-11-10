@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AeroReserve - Sistema de Reservas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f6f8fa;
+      color: #333;
+    }
+
+    header {
+      background: #0077b6;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      padding: 20px 40px;
+    }
+
+    section {
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    h2 {
+      color: #0077b6;
+      border-left: 4px solid #0077b6;
+      padding-left: 10px;
+    }
+
+    input {
+      width: 240px;
+      padding: 8px;
+      margin: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #0077b6;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      margin: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #023e8a;
+    }
+
+    textarea {
+      width: 100%;
+      height: 200px;
+      background: #1b263b;
+      color: #00ff9d;
+      font-family: monospace;
+      font-size: 14px;
+      border-radius: 6px;
+      padding: 10px;
+      border: none;
+      resize: none;
+      overflow-y: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      background: #0077b6;
+      color: white;
+      font-size: 14px;
+    }
+
+    .info {
+      background: #caf0f8;
+      color: #03045e;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>✈️ AeroReserve</h1>
+    <p>Sistema de reservación y gestión de vuelos</p>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Registro de usuario</h2>
+      <div class="info">Crea una cuenta nueva para usar el sistema.</div>
+      <input id="reg_name" placeholder="Nombre completo"><br>
+      <input id="reg_email" placeholder="Correo electrónico"><br>
+      <input id="reg_pass" placeholder="Contraseña" type="password"><br>
+      <button onclick="register()">Registrar usuario</button>
+    </section>
+
+    <section>
+      <h2>Inicio de sesión</h2>
+      <div class="info">Accede con tu correo y contraseña registrados.</div>
+      <input id="log_email" placeholder="Correo"><br>
+      <input id="log_pass" placeholder="Contraseña" type="password"><br>
+      <button onclick="login()">Iniciar sesión</button>
+    </section>
+
+    <section>
+      <h2>Vuelos disponibles</h2>
+      <div class="info">Consulta los vuelos registrados en el sistema.</div>
+      <button onclick="getFlights()">Mostrar vuelos</button>
+    </section>
+
+    <section>
+      <h2>Crear reserva</h2>
+      <div class="info">Selecciona un vuelo por su ID e indica tu asiento.</div>
+      <input id="flight_id" placeholder="ID del vuelo (ej. 1)">
+      <input id="seat" placeholder="Asiento (ej. 12A)">
+      <button onclick="createReservation()">Reservar vuelo</button>
+    </section>
+
+    <section>
+      <h2>Respuesta del servidor</h2>
+      <textarea id="output" readonly></textarea>
+    </section>
+
+  </div>
+
+  <footer>
+    Proyecto AeroReserve © 2025 — Universidad de Sonora
+  </footer>
+
+  <script>
+    const API = "http://127.0.0.1:5000";
+    let token = "";
+
+    async function register() {
+      const res = await fetch(`${API}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("reg_name").value,
+          email: document.getElementById("reg_email").value,
+          password: document.getElementById("reg_pass").value
+        })
+      });
+      const data = await res.json();
+      document.getElementById("output").value = JSON.stringify(data, null, 2);
+    }
+
+    async function login() {
+      const res = await fetch(`${API}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: document.getElementById("log_email").value,
+          password: document.getElementById("log_pass").value
+        })
+      });
+      const data = await res.json();
+      document.getElementById("output").value = JSON.stringify(data, null, 2);
+      token = data.access_token || "";
+    }
+
+    async function getFlights() {
+      const res = await fetch(`${API}/flights`);
+      const data = await res.json();
+      document.getElementById("output").value = JSON.stringify(data, null, 2);
+    }
+
+    async function createReservation() {
+      if (!token) return alert("Primero inicia sesión");
+      const res = await fetch(`${API}/reservations`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          flight_id: parseInt(document.getElementById("flight_id").value),
+          seat: document.getElementById("seat").value
+        })
+      });
+      const data = await res.json();
+      document.getElementById("output").value = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
