@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AeroReserve - Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <div class="brand">AeroReserve</div>
+  </div>
+  <div class="nav-right">
+    <div id="userInfo" class="user-info">Usuario</div>
+    <button class="btn small" onclick="goToReservations()">Mis reservas (<span id="resCount">0</span>)</button>
+    <button class="btn small" onclick="logout()">Cerrar sesión</button>
+  </div>
+</header>
+
+<main class="container dashboard-main">
+
+  <!-- QUICK STATS -->
+  <section class="stats-row">
+    <div class="stat-card">
+      <div class="stat-title">Reservas activas</div>
+      <div id="stat-reservas" class="stat-value">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">Vuelos disponibles</div>
+      <div id="stat-vuelos" class="stat-value">0</div>
+    </div>
+  </section>
+
+  <!-- VUELOS: mostrados como tarjetas -->
+  <section>
+    <h2>Vuelos disponibles</h2>
+    <div style="margin-bottom:6px">
+      <button class="btn" onclick="loadFlights()">Actualizar lista</button>
+    </div>
+
+    <div id="flights-list" class="flights-grid">
+      <!-- tarjetas de vuelo -->
+    </div>
+  </section>
+
+  <!-- MIS RESERVAS: tabla -->
+  <section style="margin-top:28px">
+    <h2>Mis reservas</h2>
+    <div style="margin-bottom:6px">
+      <button class="btn" onclick="loadReservations()">Actualizar reservas</button>
+    </div>
+    <table id="reservations-table" class="table">
+      <thead>
+      <tr><th>PNR</th><th>Vuelo</th><th>Asiento</th><th>Estatus</th><th>Acciones</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- QR / Pase -->
+  <section id="boarding-pass" style="display:none; margin-top:18px;">
+    <h2>Pase de abordaje</h2>
+    <div id="boarding-card" class="boarding-card"></div>
+  </section>
+
+  <div id="message" style="display:none"></div>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

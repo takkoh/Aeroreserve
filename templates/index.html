@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroReserve</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+<div class="main-layout">
+
+  <!-- IZQUIERDA -->
+  <div class="left-info">
+    <h1 class="big-title">AeroReserve</h1>
+    <p class="big-desc">
+      Sistema de reservación y gestión de vuelos para pasajeros y aerolíneas.
+    </p>
+  </div>
+
+  <!-- DERECHA: TARJETA -->
+  <div class="card">
+
+    <!-- REGISTRO -->
+    <div id="registerView">
+      <h2>Registrarse</h2>
+
+      <div class="form-group">
+        <input type="text" id="reg-name" placeholder="Nombre completo">
+        <input type="email" id="reg-email" placeholder="Correo electrónico">
+        <input type="password" id="reg-pass" placeholder="Contraseña">
+      </div>
+
+      <button class="btn-primary" onclick="registerUser()">Registrarme</button>
+
+      <p class="switch-text">
+        ¿Ya tienes cuenta?
+        <a href="#" onclick="showLogin()">Iniciar sesión</a>
+      </p>
+    </div>
+
+
+    <!-- LOGIN -->
+    <div id="loginView" style="display: none;">
+      <h2>Iniciar sesión</h2>
+
+      <div class="form-group">
+        <input type="email" id="loginEmail" placeholder="Correo electrónico">
+        <input type="password" id="loginPassword" placeholder="Contraseña">
+      </div>
+
+      <button class="btn-primary" onclick="login()">Entrar</button>
+
+      <p class="switch-text">
+        ¿No tienes cuenta?
+        <a href="#" onclick="showRegister()">Crear cuenta</a>
+      </p>
+    </div>
+
+    <div id="message"></div>
+
+  </div>
+
+</div>
+
+<script>
+function showLogin() {
+    document.getElementById("registerView").style.display = "none";
+    document.getElementById("loginView").style.display = "block";
+}
+
+function showRegister() {
+    document.getElementById("loginView").style.display = "none";
+    document.getElementById("registerView").style.display = "block";
+}
+</script>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
